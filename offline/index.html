@@ -1,0 +1,239 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:;">
+<title>林间集 · 校园闲置交易</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#1b352f;font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit;border:0;background:none}button,select{cursor:pointer}button{border-radius:12px;padding:9px 15px;font-weight:600;transition:.15s}button:hover{background:#dbe9df}button:disabled{opacity:.55;cursor:default}.solid{background:#165742;color:white}.solid:hover{background:#0b3e30}.pale{background:#e6f1e9;color:#165742}.orange{color:#b54c26;background:#ffede2}.shell{max-width:1200px;margin:auto;padding:0 28px}header{background:#fff;border-bottom:1px solid #dae4da}.row,header .shell,nav,.search,.profile,.between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header .shell{min-height:84px;gap:25px}nav{gap:2px}nav button{font-weight:500;padding:8px 12px}.brand{font-size:25px;font-weight:900;letter-spacing:2px;display:flex;align-items:center;gap:9px}.brand svg{width:38px;height:38px}.profile{margin-left:auto}.profile select{font-weight:600;font-size:14px;max-width:164px}small,.muted{color:#60766d;font-size:13px}main{padding-bottom:50px}.hero{background:#dbece1;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;margin:26px 0;padding:32px 42px;min-height:226px}.hero h1{font-size:clamp(27px,3vw,40px);letter-spacing:1px;margin:4px 0 10px;line-height:1.4}.hero p{margin:0 0 20px;color:#3a6050}.hero svg{height:100%;position:absolute;right:0;bottom:0;z-index:-1;max-width:52%}.hero label{color:#416958;font-size:13px;font-weight:bold;letter-spacing:3px}.search{background:white;border-radius:14px;padding:5px 5px 5px 14px;max-width:445px;flex-wrap:nowrap;box-shadow:0 5px 18px #1d372f0b}.search input{width:0;flex:1;outline:none}.search button{padding:8px 23px}.between{justify-content:space-between}h2{font-size:24px;margin:0}h3{margin:0 0 7px;font-size:18px}.section{margin:26px 0 17px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card,.block{background:white;border:1px solid #e5e9df;border-radius:19px;overflow:hidden}.block{padding:23px;margin:14px 0;overflow-wrap:anywhere}.cover{display:flex;align-items:center;justify-content:center;position:relative;aspect-ratio:1.62;width:100%;overflow:hidden}.cover svg,.cover img{width:100%;height:100%;object-fit:cover}.cover .badge{position:absolute;top:13px;left:13px;padding:3px 10px;background:#ffffffd9;border-radius:8px;font-size:12px;letter-spacing:.25px}.heart{position:absolute;right:12px;top:11px;height:33px;width:33px;line-height:30px;color:#264c3b;font-size:22px;background:white;border-radius:100%;padding:0}.heart.on{color:#d75a3e}.pad{padding:14px 16px 17px}.card h3{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:0;cursor:pointer}.price{font-size:22px;font-weight:700;color:#bf5129}.card .between{margin-top:10px}.card .between button{font-size:14px;padding:7px 12px}.sub{font-size:13px;color:#62756a;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.filters button{padding:6px 14px;border-radius:30px;font-size:14px;font-weight:500}.stat{padding:20px 28px;background:#f0f4ec;border-radius:15px;flex:1}.stat b{display:block;font-size:29px}dialog{border:none;border-radius:22px;padding:24px;max-width:min(92vw,520px);width:100%;color:inherit;box-shadow:0 20px 80px #0b403c40}dialog::backdrop{background:#132e28a1}dialog .cover{margin:10px 0;border-radius:13px;max-height:220px}.field{background:#f7f9f5;border:1px solid #d8e1d7;display:block;margin:6px 0 16px;padding:10px 12px;border-radius:10px;width:100%}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#123c32;color:white;padding:12px 24px;border-radius:14px;z-index:6;text-align:center}.toast:empty{display:none}footer{padding:27px 0;color:#657268;font-size:13px}.msg{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#155342}form label{font-weight:600}.center{text-align:center}.run{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:20px 0}.run i{height:16px;background:#dae4dc;border-radius:4px}.run i.win{background:#d35325}.run i.wait{background:#f4df9c}
+@media(max-width:990px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}header .shell{padding-top:14px;padding-bottom:12px;gap:10px}nav{order:3;width:100%}.hero svg{right:-60px;opacity:.7}.hero{padding:26px}.hero p{max-width:49%}}
+@media(max-width:720px){.shell{padding:0 14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero{padding:19px;margin:16px 0;min-height:0}.hero svg{display:none}.hero p{max-width:none;font-size:13px}.hero h1{font-size:24px}.card h3{font-size:15px}.pad{padding:10px}.card .between button{font-size:12px;padding:6px 9px}.price{font-size:18px}.card .between{gap:2px}.brand{font-size:20px}.brand svg{width:30px}.profile{gap:4px}.profile button{font-size:13px;padding:7px 10px}.profile select{max-width:115px}nav{flex-wrap:wrap;gap:0}nav button{white-space:nowrap;font-size:13px;padding:6px 6px}.filters{gap:1px}.filters button{padding:5px 10px}.cover .badge{display:none}.heart{right:5px;top:5px;transform:scale(.8)}.stat{min-width:85px;padding:9px}.stat b{font-size:21px}.block{padding:16px}.section{margin:16px 0}h2{font-size:20px}}
+</style>
+<header><div class="shell"><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#165742"/><path d="M8 11q15 0 12 14Q7 26 8 11M31 7Q18 9 22 22Q33 19 31 7" fill="#def4ad"/><path d="M20 32V20" stroke="#def4ad" stroke-width="3"/></svg>林间集</div><nav id="nav"></nav><div class="profile"><button class="solid" onclick="publish()">＋ 发布</button><select aria-label="演示身份" id="who" onchange="change(this.value)"></select></div></div></header>
+<div class="shell"><main id="main"></main><footer class="between"><span>林间集　·　离线演示　/　数据仅存当前浏览器　/　模拟支付</span><button onclick="resetDemo()">恢复样例数据</button></footer></div>
+<dialog id="dlg"></dialog><div class="toast" role="status" id="toast"></div>
+<script>
+const bike='<g stroke-linecap="round" stroke-linejoin="round" fill="none"><g stroke="#243e44" stroke-width="8"><circle cx="79" cy="130" r="47"/><circle cx="244" cy="130" r="47"/></g><g stroke="#ffffff" opacity=".8" stroke-width="2">'+[79,244].map(x=>Array.from({length:9},(_,i)=>'<path transform="rotate('+20*i+' '+x+' 130)" d="M'+x+' 88v84"/>').join('')).join('')+'</g><path d="M80 130l45-70 25 70z M125 60h94l-69 70 M244 130L213 35h18" stroke="#247aa0" stroke-width="8"/><path d="M126 60l-7-20m-17 0h34m77-6h22l-2 10m-92 71l18 30h11" stroke="#243e44" stroke-width="7"/><circle cx="150" cy="130" r="12" stroke="#3d5453" stroke-width="4"/><path d="M226 44h50l-7 29h-34z" stroke="#9d623f" stroke-width="4" fill="#dfaa68"/><path d="M244 46v25m12-25v25m-24-13h39" stroke="#b37947" stroke-width="3"/></g>'
+const art=[
+bike,
+'<g transform="translate(60 24) rotate(-9 100 80)"><rect x="4" y="45" width="184" height="112" rx="8" fill="#c25b36"/><rect x="10" y="52" width="180" height="98" rx="4" fill="#fff6dd"/><rect x="14" y="24" width="192" height="106" rx="4" fill="#e7b344"/><rect x="17" y="33" width="190" height="91" fill="#fff7de"/><rect x="22" y="6" width="178" height="104" rx="6" fill="#275a50"/><path d="M38 6v104" stroke="#699783" stroke-width="3"/><text x="55" y="48" fill="#fff4d4" font-size="23" font-weight="bold">数据结构</text><text x="55" y="70" fill="#d1e9d9" font-size="11">DATA STRUCTURES</text><path d="M157 80l14-20 14 20z" stroke="#fff3d0" fill="none"/></g>',
+'<ellipse cx="161" cy="168" rx="68" ry="13" fill="#c28b3e"/><path d="M162 163L109 89l68-48" stroke="#354547" stroke-width="10" fill="none"/><circle cx="109" cy="89" r="10" fill="#cba456"/><g transform="rotate(-32 203 77)"><circle cx="206" cy="95" r="21" fill="#fff8ca"/><path d="M143 92q12-58 61-58t61 58z" fill="#f4b641"/><path d="M143 92h122" stroke="#9f6e31" stroke-width="6"/></g>',
+'<g transform="rotate(-24 160 100)"><path d="M106 110V70a54 54 0 0 1 108 0v40" stroke="#344b56" stroke-width="20" fill="none"/><rect x="84" y="92" width="152" height="82" rx="21" fill="#359891"/><rect x="96" y="93" width="127" height="69" rx="15" fill="#51baac"/><circle cx="160" cy="119" r="11" fill="#183d48"/><path d="M160 120v20" stroke="#183d48" stroke-width="9"/></g>',
+'<path d="M75 120V97a85 74 0 0 1 170 0v23" fill="none" stroke="#313e55" stroke-width="17"/><path d="M79 87a82 66 0 0 1 162 0" stroke="#6b7893" stroke-width="18" fill="none"/>'+[58,211].map(a=>'<g transform="rotate('+(a===58?-10:10)+' '+a+' 125)"><rect x="'+a+'" y="84" width="53" height="88" rx="22" fill="#38465d"/><rect x="'+(a+8)+'" y="87" width="37" height="79" rx="17" fill="#68748b"/></g>').join(''),
+'<g transform="translate(40 40) rotate(8 120 60)"><rect width="240" height="115" rx="12" fill="#728b80"/><rect width="240" height="106" rx="12" fill="#ece9d8"/>'+Array.from({length:4},(_,i)=>Array.from({length:10},(_,j)=>'<rect x="'+(11+j*22)+'" y="'+(10+i*24)+'" width="19" height="19" rx="4" fill="'+(!i&&!j?'#de8058':j===9?'#58988b':'#fffcf1')+'" stroke="#c3c3b3"/>').join('')).join('')+'</g>',
+'<g transform="translate(66 30)"><rect x="46" y="4" width="88" height="40" rx="9" fill="#3f4f4b"/><rect x="132" y="12" width="40" height="20" rx="6" fill="#353333"/><rect x="0" y="26" width="190" height="112" rx="15" fill="#344540"/><path d="M0 46h190" stroke="#e3d5b3" stroke-width="22"/><circle cx="99" cy="85" r="51" fill="#c7b996"/><circle cx="99" cy="85" r="43" fill="#252e37"/><circle cx="99" cy="85" r="30" fill="#415b67"/><circle cx="89" cy="73" r="10" fill="#a0bec3"/></g>',
+'<g transform="translate(92 23)"><rect x="41" y="0" width="51" height="42" rx="20" fill="none" stroke="#865036" stroke-width="8"/><rect x="0" y="12" width="136" height="145" rx="36" fill="#c8683e"/><rect x="10" y="90" width="116" height="58" rx="19" fill="#ea9a61"/><path d="M18 105h99" stroke="#5d4c3d" stroke-width="4"/><rect x="52" y="41" width="32" height="30" fill="#f7d4a1" rx="6" transform="rotate(45 68 56)"/></g>'
+]
+const scene='<svg viewBox="0 0 540 240" aria-hidden="true"><circle cx="378" cy="70" r="49" fill="#f9ca73"/><path d="M0 220 Q112 103 229 145 T540 60V240H0" fill="#accfb7"/><path d="M80 209V115h220v94" fill="#fff3d4"/><path d="M49 120l142-64 141 64z" fill="#c67d54"/><path d="M60 120h259" stroke="#f5dbac" stroke-width="9"/>'+Array.from({length:7},(_,i)=>'<rect x="'+(94+29*i)+'" y="136" width="14" height="56" rx="6" fill="#67998b"/>').join('')+'<path d="M0 222Q175 160 332 193T540 154V240H0" fill="#64a082"/>'+[55,325,460,510].map((x,i)=>'<g transform="translate('+x+' '+(i===2?70:110)+')"><ellipse cy="10" rx="31" ry="68" fill="'+(i%2?'#377b60':'#25634d')+'"/><path d="M0 10v98" stroke="#315043" stroke-width="6"/></g>').join('')+'<path d="M0 239Q350 177 540 216V240H0" fill="#438566"/><ellipse cx="280" cy="213" rx="150" ry="9" fill="#326d58"/><g transform="translate(153 63) scale(.84)">'+bike+'</g></svg>'
+const colors=['#dceced','#f4e8d6','#f5ebcb','#dceee4','#e3e7f0','#d6ece9','#ece5d9','#f5e1d1']
+art.push(art[1].replace('数据结构','英语精读').replace('DATA STRUCTURES','ENGLISH · VOL. 4').replace('#275a50','#4d628d').replace('#e7b344','#87afb5'));colors.push('#e2e6ee')
+
+const source={
+ data:()=>({id:3,code:'',token:'',me:{},q:'',tab:'猜你喜欢',rows:[],msg:'',cats:['出行','教材','数码','生活'],form:{category:'教材',photo:''},box:{},queue:{},busy:false,name:'',no:'',ws:null}),
+ computed:{tabs(){return ['猜你喜欢','逛市场',...(this.me.id?['收藏','购物车','订单','发布','我发布的','消息']:[]),...(this.me.admin?['管理']:[])]}},
+ mounted(){this.go(this.tab)},
+ methods:{
+ async api(url,data,post=false){
+  const params=new URLSearchParams(data||{})
+  const r=await fetch('/api/'+url+(post?'':'?'+params),{headers:{Authorization:this.token},method:post?'POST':'GET',body:post?params:undefined})
+  let v=await r.text();try{v=JSON.parse(v)}catch{}
+  if(!r.ok){this.msg=v.message||'服务暂不可用，状态码 '+r.status;throw Error(this.msg)}
+  return v
+ },
+ async post(url,data){let a=await this.api(url,data,true);this.msg='操作已提交';return a},
+ async login(){this.token=(await this.api('user/login',{id:this.id,code:this.code},true)).token;this.code='';this.me=await this.api('user/me');this.socket();this.go('猜你喜欢')},
+ logout(){this.token='';this.ws?.close();location.reload()},
+ async socket(){if(!this.token)return;const ticket=await this.api('user/ticket',{},true)
+ const ws=this.ws=new WebSocket((location.protocol==='https:'?'wss':'ws')+'://'+location.host+'/ws?t='+ticket)
+ ws.onmessage=()=>{if(this.tab==='消息')this.go('消息');else this.msg='私信有更新，请查看消息'}
+ ws.onclose=()=>{if(this.token)setTimeout(()=>this.socket(),3000)}},
+ async go(n){this.tab=n;this.rows=[]
+ if(n==='消息')this.box=await this.api('user/inbox')
+ else if(n==='管理')this.queue=await this.api('user/queue')
+ else if(n!=='发布')this.rows=await this.api(({'猜你喜欢':'recommend/feed','逛市场':'goods/list','订单':'trade/orders','我发布的':'goods/mine'})[n]||'goods/marks',{type:n==='购物车'?'cart':'fav'})},
+ async category(c){this.rows=await this.api('goods/list',{category:c})},
+ async find(){this.rows=this.q?await this.api('search/find',{q:this.q}):await this.api('goods/list')},
+ async detail(x){let y=await this.api('goods/detail',{id:x.id});this.msg=y.title+' · '+y.detail+' · 卖家 '+y.seller},
+ edit(x){this.form={...x,photo:x.photo||''};this.go('发布')},
+ async save(){await this.post('goods/save',this.form);this.form={category:'教材',photo:''};this.go('我发布的')},
+ async mark(x,type){await this.post('goods/mark',{id:x.id,type,add:this.tab!==(type==='cart'?'购物车':'收藏')});this.go(this.tab)},
+ async chat(item,to){let body=prompt('向 '+to+' 发送议价私信');if(body){await this.post('user/send',{item,to,body});this.go('消息')}},
+ async report(item,kind){let reason=prompt('请说明事实与依据');if(reason)await this.post('user/report',{item,kind,reason})},
+ async audit(k,x,pass){await this.post(({goods:'goods/audit',people:'user/audit',cases:'user/judge'})[k],{id:x.id||x.uid,pass});this.go('管理')},
+ async buy(x){this.busy=true;try{
+ let rid=crypto.randomUUID(),r=await this.api('trade/buy',{item:x.id,ver:x.ver,rid},true)
+ for(let j=0;r.state==='PENDING'&&j<12;j++){this.msg='已受理，正在确认库存';await new Promise(f=>setTimeout(f,700));r=await this.api('trade/result',{rid})}
+ this.msg=({BUSY:'商品正被其他人预订',PENDING:'仍在处理，请稍后查看订单 '+rid,REJECTED:'商品已变化，未生成订单',CREATED:'订单已生成'})[r.state];if(r.state==='CREATED')this.go('订单')
+ }finally{this.busy=false}},
+ async step(x,action){await this.post('trade/step',{rid:x.rid,action});this.go('订单')},
+ async review(x){const stars=prompt('评分 1 到 5','5'),body=prompt('请评价本次交易');if(body)await this.post('trade/review',{rid:x.rid,stars,body})}
+ }};
+function offline(){
+const $=id=>document.getElementById(id)
+const names=['访客','管理员','小林','小赵','新同学']
+const esc=s=>String(s??'').replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]))
+const fmt=x=>Number(x).toFixed(2).replace(/\.00$/,'')
+const seed=()=>({items:[
+ ['蓝色通勤自行车',80,'出行','图书馆东门','后刹车需调整，车筐完好。',2],
+ ['数据结构 · 第三版',12,'教材','理工楼','少量铅笔笔记，附思维导图。',2],
+ ['三档调光台灯',18,'生活','学生公寓','可折叠，含充电线。',3],
+ ['便携自行车锁',8,'出行','图书馆东门','附两把钥匙，锁芯顺畅。',2],
+ ['头戴式蓝牙耳机',65,'数码','体育馆','海绵耳罩，带收纳袋。',2],
+ ['薄荷绿机械键盘',55,'数码','理工楼','有线青轴，键帽已清洗。',2],
+ ['复古便携相机',260,'数码','校门口','附电池和存储卡，支持当面试机。',2],
+ ['橘色双肩背包',29,'生活','第二食堂','容量 20 L，能装下笔记本电脑。',2],
+ ['英语精读 · 第四册',15,'教材','外语楼','无缺页，适合课堂使用。',2]
+].map(([title,price,category,place,detail,seller],i)=>({title,price,category,place,detail,seller,id:i+1,art:i===8?8:i,state:'LIVE',ver:1})),people:names.map((nick,id)=>({nick,id,verified:id>0&&id!==4,admin:id===1,score:100})),fav:[],cart:[],orders:[],chat:[],notes:[],cases:[],events:[],pending:{}})
+const key='forest.market.demo.v3'
+let db,tab='猜你喜欢',cat='',query='',me,clock,person=3
+try{db=JSON.parse(localStorage.getItem(key))||seed()}catch{db=seed()}
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{notify('当前浏览器无法保存，刷新会清空更改')}}
+function notify(s){$('toast').innerText=s;clearTimeout(clock);clock=setTimeout(()=>$('toast').innerText='',3000)}
+function show(s){$('dlg').innerHTML=s;if(!$('dlg').open)$('dlg').showModal()}
+function closeD(){$('dlg').close()}
+const heading=s=>`<div class="between"><h2>${s}</h2><button onclick="closeD()" aria-label="关闭">✕</button></div>`
+const btn=(label,fn,c='')=>`<button type="button" class="${c}" onclick="${fn}">${label}</button>`
+const check=(ok,s)=>{if(!ok)throw Error(s)}
+const find=id=>db.items.find(x=>x.id==id)
+const itemName=id=>esc(find(id)?.title)
+const has=(list,id)=>db[list].includes(person+'-'+id)
+const title=x=>({UNPAID:'待支付',PAID:'已支付',DONE:'已完成',CANCELLED:'已取消',LIVE:'在售',REVIEW:'待审核',REJECTED:'未通过',HELD:'已预订',SOLD:'已售出'})[x]
+function note(uid,body){db.notes.unshift({uid,body})}
+function event(id,w){if(person)db.events.push([person,id,w])}
+function score(rows){
+ let matrix={},weights={},sum=0
+ for(let [u,i,w] of db.events){let v=matrix[i]??={};v[u]=Math.max(w,v[u]||0)}
+ for(let [i,v] of Object.entries(matrix))if(v[person]){weights[i]=v[person];sum+=v[person]}
+ let len=a=>Math.hypot(...Object.values(a))
+ for(let r of rows){
+ let a=matrix[r.id]||{},n=Object.keys(a).length,hot=n/(5+n),cf=0,content=0
+ for(let [i,w] of Object.entries(weights)){
+ if(find(i)?.category===r.category)content+=w
+ let b=matrix[i]
+ if(i!=r.id&&n)cf+=w*Object.keys(a).reduce((s,u)=>s+a[u]*(b[u]||0),0)/(len(a)*len(b))
+ }
+ r.score=sum?(.55*content+.35*cf)/sum+.10*hot:hot
+ r.why=content?'同类兴趣':cf?'相似行为':n?'校内热度':'近期上架'
+ }
+ return rows.sort((a,b)=>b.score-a.score)
+}
+function transact(route,p={}){
+ let x=find(p.item??p.id),live=db.items.filter(x=>x.state==='LIVE')
+ if(['goods/list','search/find','recommend/feed','goods/detail'].indexOf(route)<0)check(person,'请先切换到学生身份')
+ switch(route){
+ case 'goods/list':return live.filter(x=>!p.category||x.category===p.category)
+ case 'search/find':return live.filter(x=>[x.category,x.detail,x.title,x.place].join(' ').includes(p.q))
+ case 'recommend/feed':return score(live.filter(x=>x.seller!==person)).slice(0,10)
+ case 'goods/detail':event(x.id,1);return x
+ case 'goods/marks':return db.items.filter(x=>has(p.type,x.id))
+ case 'goods/mark':{
+ let k=person+'-'+x.id,l=p.type
+ if(p.add){check(x.state==='LIVE'&&person!==x.seller,'商品不可选');if(!has(l,x.id)){db[l].push(k);if(l==='fav')event(x.id,3)}}else db[l]=db[l].filter(v=>v!==k)
+ return true}
+ case 'goods/save':check(me.verified&&me.score>=60,'请先通过认证并保持信用分至少为 60')
+ check(p.title.trim()&&p.detail.trim()&&p.place.trim()&&+p.price>0,'请填完整信息')
+ db.items.unshift({...p,seller:person,id:db.items.length+1,state:'REVIEW',ver:1,art:[0,1,4,7][vm.cats.indexOf(p.category)]});note(1,'收到新商品审核申请');return true
+ case 'goods/audit':check(me.admin&&x.state==='REVIEW','不可重复审核');x.state=p.pass?'LIVE':'REJECTED';x.ver++;note(x.seller,x.title+' · '+title(x.state));return true
+ case 'user/verify':me.wait=true;note(1,me.nick+' 提交了模拟认证');return true
+ case 'user/audit':check(me.admin,'仅管理员可操作');db.people[p.id].verified=p.pass;db.people[p.id].wait=false;note(p.id,'认证'+(p.pass?'通过':'未通过'));return true
+ case 'trade/buy':{
+ if(db.pending[p.rid])return db.pending[p.rid]
+ if(x.state!=='LIVE'||p.ver!==x.ver||x.seller===person)return {state:'BUSY'}
+ x.state='HELD';x.ver++
+ db.cart=db.cart.filter(k=>k!==person+'-'+x.id)
+ db.orders.unshift({item:x.id,uid:person,seller:x.seller,amount:x.price,rid:p.rid,state:'UNPAID',created:Date.now()})
+ note(x.seller,'收到订单 · '+x.title)
+ db.pending[p.rid]={state:'CREATED'}
+ return {state:'PENDING'}}
+ case 'trade/result':return db.pending[p.rid]
+ case 'trade/orders':return db.orders.filter(o=>o.uid===person||o.seller===person)
+ case 'trade/step':{
+ const o=db.orders.find(o=>o.rid===p.rid&&o.uid===person);check(o,'找不到订单');x=find(o.item)
+ if(p.action==='finish'){check(o.state==='PAID','请先付款');x.state='SOLD';event(x.id,5);o.state='DONE'}
+ else {check(o.state==='UNPAID','订单状态已经变化');if(p.action==='cancel'){x.state='LIVE';x.ver++;o.state='CANCELLED'}else{o.state='PAID'}}
+ note(o.seller,x.title+' · '+title(o.state));return true}
+ case 'trade/review':{let o=db.orders.find(o=>o.rid===p.rid&&o.uid===person&&o.state==='DONE');check(o&&!o.review&&p.stars>=1&&p.stars<=5,'评价不符合条件');o.review=p.body;o.stars=p.stars;note(o.seller,'收到评价 '+p.stars+' 星 · '+p.body);return true}
+ case 'user/send':check(p.to!==person&&[p.to,person].includes(x.seller),'请与交易对方联系');db.chat.unshift({...p,sender:person,recipient:p.to});return true
+ case 'user/inbox':return {notes:db.notes.filter(n=>n.uid===person),chat:db.chat.filter(c=>[c.sender,c.recipient].includes(person))}
+ case 'user/report':check(x.seller!==person&&!db.cases.some(c=>c.uid===person&&c.item===x.id&&p.kind===c.kind),'同一事项只能提交一次');db.cases.push({...p,uid:person,id:db.cases.length+1,target:x.seller,open:true});return true
+ case 'user/judge':{let c=db.cases.find(c=>c.id===p.id);check(me.admin&&c.open,'案件已处理');c.open=false;let target=db.people[c.target];if(p.pass)target.score=Math.max(0,target.score-(c.kind==='REPORT'?10:20));note(c.uid,'案件 #'+c.id+(p.pass?' 成立':' 已驳回'));note(c.target,'案件核验完成，当前信用分 '+target.score);return true}
+ case 'user/queue':check(me.admin,'仅管理员可查看');return {people:db.people.filter(u=>u.wait),goods:db.items.filter(x=>x.state==='REVIEW'),cases:db.cases.filter(x=>x.open)}
+ default:throw Error(route)
+ }
+}
+const vm={...source.data(),...source.methods}
+vm.api=async(url,p)=>{const a=transact(url,p);save();return a}
+vm.post=async(url,p)=>{const a=await vm.api(url,p);notify('操作已提交');return a}
+vm.go=async n=>go(n)
+function expire(){for(let o of db.orders)if(o.state==='UNPAID'&&Date.now()-o.created>=900000){let x=find(o.item);o.state='CANCELLED';x.state='LIVE';x.ver++;note(o.uid,'超时取消 · '+x.title);save()}}
+function change(u){person=Number(u);me=db.people[person];vm.me=me;closeD();go(me.admin?'管理':'猜你喜欢')}
+function resetDemo(){if(confirm('清空此演示的订单和消息并恢复初始商品？')){db=seed();save();change(3)}}
+function picture(x,active=true){return `<div class="cover" style="background:${colors[x.art]}">${x.photo&&x.photo.startsWith('data:image/')?`<img src="${esc(x.photo)}" alt="">`:`<svg viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="177" rx="112" ry="9" fill="#143825" opacity=".09"/>${art[x.art]}</svg>`}<span class="badge">${esc(x.category)}</span>${active&&person&&x.seller!==person?`<button class="heart ${has('fav',x.id)?'on':''}" aria-label="收藏${esc(x.title)}" onclick="event.stopPropagation();mark(${x.id},'fav')">${has('fav',x.id)?'♥':'♡'}</button>`:''}</div>`}
+function card(x){return `<article class="card"><div onclick="detail(${x.id})" style="cursor:pointer">${picture(x)}</div><div class="pad"><h3 onclick="detail(${x.id})">${esc(x.title)}</h3><div class="sub">${esc(x.place)}　·　${tab==='猜你喜欢'?x.why:title(x.state)}</div><div class="between"><span class="price">¥${fmt(x.price)}</span>${tab==='购物车'?btn('移除',`mark(${x.id},'cart')`):''}${btn(tab==='购物车'&&x.state==='LIVE'?'抢购':'查看',tab==='购物车'&&x.state==='LIVE'?`buy(${x.id})`:`detail(${x.id})`,'pale')}</div></div></article>`}
+function go(n,filter='',q=''){
+ expire();tab=n;cat=filter;query=q;vm.tab=n
+ $('who').innerHTML=db.people.map(u=>`<option value="${u.id}" ${person===u.id?'selected':''}>${u.nick}${u.id>1?' · '+(u.verified?'信用 '+u.score:'未认证'):''}</option>`).join('')
+ let nav=['猜你喜欢','逛市场',...(person?['收藏','购物车','订单','消息']:[]),...(me.admin?['管理']:[]),'抢购实验']
+ $('nav').innerHTML=nav.map(k=>btn(k,`go('${k}')`,tab===k?'pale':'')).join('')
+ let html='',empty='<div class="block center">这里暂时没有记录。 '+btn('去逛市场',"go('逛市场')",'pale')+'</div>'
+ if(['猜你喜欢','逛市场','收藏','购物车'].includes(n)){
+ let front=['猜你喜欢','逛市场'].includes(n)
+ let rows=n==='猜你喜欢'?transact('recommend/feed'):n==='逛市场'?(q?transact('search/find',{q}):transact('goods/list',{category:filter})):transact('goods/marks',{type:n==='购物车'?'cart':'fav'})
+ if(filter)rows=rows.filter(x=>x.category===filter)
+ if(front)html+=`<div class="hero">${scene}<label>林间集　/　开学季</label><h1>好物，在校园里接力。</h1><p>挑件用得上的闲置，约个方便的地方见面。</p><form class="search" onsubmit="event.preventDefault();go('逛市场','',this.q.value.trim())"><input name="q" placeholder="搜一搜自行车、教材、耳机…" value="${esc(q)}"><button class="solid">搜索</button></form></div>`
+ html+=`<div class="between section"><h2>${q?'搜索结果':n} <small>　${rows.length} 件</small></h2><div class="row filters">${front?['',...vm.cats].map(c=>btn(c||'全部',`go('${n}','${c}')`,filter===c?'solid':'')).join(''):''}</div></div>`+(rows.length?'<div class="grid">'+rows.map(card).join('')+'</div>':empty)
+ }else if(n==='订单'){
+ html='<h2 class="section">我的订单</h2>'+(transact('trade/orders').map(o=>`<div class="block"><div class="between"><h3>${itemName(o.item)}　·　${title(o.state)}</h3><span class="price">¥${fmt(o.amount)}</span></div><small>${o.uid===person?'我买到的':'我卖出的'}　·　${o.rid.slice(0,8)}　·　${new Date(o.created).toLocaleString()}</small><div class="row">${o.uid===person?(o.state==='UNPAID'?btn('模拟支付',`step('${o.rid}','pay')`,'solid')+btn('取消订单',`step('${o.rid}','cancel')`):o.state==='PAID'?btn('确认交接',`step('${o.rid}','finish')`,'solid'):o.state==='DONE'&&!o.review?btn('评价',`reviewOrder('${o.rid}')`,'pale'):'')+(['PAID','DONE'].includes(o.state)?btn('提交纠纷',`vm.report(${o.item},'DISPUTE')`):''):''}</div>${o.review?'评价 '+o.stars+' 星 · '+esc(o.review):''}</div>`).join('')||empty)
+ }else if(n==='消息'){
+ let {chat,notes}=transact('user/inbox')
+ html='<h2 class="section">私信与通知</h2>'+(chat.map(c=>`<div class="block"><small>${itemName(c.item)} · ${names[c.sender]} → ${names[c.recipient]}</small><div class="between"><div class="msg">${esc(c.body)}</div>${btn('回复',`talk(${c.item},${c.sender===person?c.recipient:c.sender})`,'pale')}</div></div>`).join('')+notes.map(x=>'<div class="block">系统通知　'+esc(x.body)+'</div>').join('')||empty)
+ }else if(n==='管理'){
+ let a=transact('user/queue')
+ html='<h2 class="section">审核与管理</h2><div class="row">'+stats([['在售商品',db.items.filter(x=>x.state==='LIVE').length],['成交订单',db.orders.filter(x=>x.state==='DONE').length],['行为记录',db.events.length]])+'</div>'
+ let lists=['people','goods','cases'].map(k=>a[k].map(x=>`<div class="block between"><div>${k==='people'?'模拟实名核验 · '+x.nick:k==='goods'?'商品 · '+esc(x.title)+'　¥'+fmt(x.price)+'<p>'+esc(x.detail)+'</p>':'案件 · '+itemName(x.item)+'　'+esc(x.reason)}</div><div>${btn('通过',`audit('${k}',${x.id},true)`,'solid')+btn('驳回',`audit('${k}',${x.id},false)`)}</div></div>`).join('')).join('')
+ html+=lists||'<div class="block">暂无待审核事项</div>'
+ }else html=lab()
+ $('main').innerHTML=html
+}
+function stats(rows){return rows.map(([k,v])=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`).join('')}
+function detail(id){let x=transact('goods/detail',{id});save()
+ show(heading(esc(x.title))+picture(x,false)+`<div class="between"><strong class="price">¥${fmt(x.price)}</strong><small>${names[x.seller]} · ${esc(x.place)}</small></div><p class="msg">${esc(x.detail)}</p><div class="row">${!person?'切换到学生身份即可交易':x.seller===person?'这是你发布的商品':(x.state==='LIVE'?btn('立即抢购',`buy(${id})`,'solid')+btn(has('cart',id)?'移出购物车':'加入购物车',`mark(${id},'cart')`,'pale'):title(x.state))+btn('议价',`talk(${id},${x.seller})`)+btn('举报',`closeD();vm.report(${id},'REPORT')`)}</div>`)
+}
+async function buy(id){if(vm.busy)return;closeD();notify('已受理，正在确认库存…');await vm.buy(find(id));notify(vm.msg)}
+async function step(rid,action){await vm.step({rid},action)}
+async function audit(k,id,pass){await vm.audit(k,{id},pass)}
+async function mark(id,type){let add=!has(type,id);transact('goods/mark',{id,type,add});save();closeD();go(tab,cat,query);notify(add?(type==='fav'?'已收藏':'已加入购物车'):'已移除')}
+function talk(item,to){show(heading('与'+names[to]+'议价')+'<p>'+itemName(item)+'</p><form id="talk"><input class="field" name="body" maxlength="200" placeholder="输入希望商量的价格" required><button class="solid">发送私信</button></form>');$('talk').onsubmit=e=>{e.preventDefault();transact('user/send',{item,to,body:e.target.body.value});save();closeD();go('消息')}}
+function publish(){
+ if(!person){notify('请先选择学生身份');return}
+ if(!me.verified){show(heading('校园认证')+`<p>演示仅使用虚构学号。提交后切换至管理员核验。</p>`+(me.wait?'审核中':btn('提交模拟认证',`transact('user/verify');save();closeD();notify('已提交')`,'solid')));return}
+ if(me.score<60){notify('信用分低于 60，暂不能发布');return}
+ show(heading('发布闲置')+`<form id="post"><label>商品名称<input class="field" name="title" maxlength="40" required></label><label>分类<select class="field" name="category">${vm.cats.map(c=>'<option>'+c+'</option>').join('')}</select></label><label>价格（元）<input name="price" class="field" type="number" step=".01" min=".01" max="99999" required></label><label>交接地点<input name="place" class="field" required maxlength="36"></label><label>成色和瑕疵<textarea class="field" name="detail" maxlength="260" required></textarea></label><input type="file" name="photo" accept="image/png,image/jpeg,image/webp" class="field"><button class="solid">提交审核</button></form>`)
+ $('post').onsubmit=async e=>{e.preventDefault();let p=Object.fromEntries(new FormData(e.target)),f=p.photo;p.photo=''
+ if(f.size){check(f.size<700000&&['image/png','image/jpeg','image/webp'].includes(f.type),'请选择小于 700 KB 的 PNG、JPG 或 WebP 文件');p.photo=await new Promise((resolve,reject)=>{let r=new FileReader;r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})}
+ transact('goods/save',p);save();closeD();notify('已提交，请切换至管理员审核')}
+}
+function lab(){return `<h2 class="section">一辆自行车，100 个买家</h2><div class="block"><h3>单件库存实验</h3><p>向本机浏览器的独立实验库同时提交 100 笔购买请求。每笔事务读取库存，仅在库存为 1 时扣减并登记订单。实验不影响市场里的商品。</p><div class="row" id="metrics">${stats([['请求数',0],['有效订单',0],['剩余库存',1]])}</div><div id="dots" class="run"></div><div class="between">${btn('开始 100 人抢购','race()','solid')}<span id="verdict">橙色为成功的买家，灰色为未抢到的买家。</span></div></div><small>离线版用 IndexedDB 事务演示竞争结果。实际 Redis、RabbitMQ 和 JMeter 需要在完整服务环境下另测。</small>`}
+async function race(){
+ let d=$('dots'),v=$('verdict'),m=$('metrics'),b=d.nextElementSibling.firstElementChild;b.disabled=true;v.innerText='事务处理中…'
+ d.innerHTML='<i class="wait"></i>'.repeat(100)
+ let dbx
+ try{
+ dbx=await new Promise((ok,no)=>{let req=indexedDB.open('campus-stock-lab',1);req.onupgradeneeded=()=>req.result.createObjectStore('lab');req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)})
+ let key=crypto.randomUUID()
+ const tx=fn=>new Promise((ok,no)=>{let t=dbx.transaction('lab','readwrite');let s=t.objectStore('lab');t.oncomplete=()=>ok();t.onabort=()=>no(t.error);fn(s)})
+ await tx(s=>s.put({stock:1,orders:[]},key))
+ let tasks=Array.from({length:100},(_,i)=>i)
+ for(let i=99;i>0;i--){let j=Math.floor(Math.random()*(i+1));[tasks[i],tasks[j]]=[tasks[j],tasks[i]]}
+ await Promise.all(tasks.map(i=>tx(s=>{let req=s.get(key);req.onsuccess=()=>{let a=req.result;if(a.stock===1){a.stock--;a.orders.push(i);s.put(a,key)}}})))
+ let final;await tx(s=>{let r=s.get(key);r.onsuccess=()=>{final=r.result;s.delete(key)}})
+ let win=final.orders[0];[...d.children].forEach((t,i)=>t.className=final.orders.includes(i)?'win':'')
+ m.innerHTML=stats([['请求数',100],['有效订单',final.orders.length],['剩余库存',final.stock]])
+ v.innerText=final.orders.length===1&&final.stock===0?'买家 '+(win+1)+' 号抢到 · 99 人未抢到 · 库存核对通过':'库存核对异常'
+ }catch(e){v.innerText='本浏览器未开放本地事务存储，请使用 Edge 普通窗口。'}finally{dbx?.close();b.disabled=false}
+}
+window.addEventListener('error',e=>{closeD();notify(e.message)})
+window.addEventListener('unhandledrejection',e=>{closeD();notify(e.reason.message||'请检查输入')})
+Object.assign(window,{change,go,buy,detail,mark,step,audit,publish,resetDemo,vm,closeD,notify,transact,save,talk,race})
+window.reviewOrder=rid=>vm.review(db.orders.find(o=>o.rid===rid)).then(()=>go('订单'))
+change(3)
+}
+offline()
+</script></html>

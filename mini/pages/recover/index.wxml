@@ -1,0 +1,37 @@
+<view class="recover">
+  <view class="brand row"><image class="leaf" src="/assets/sprout.png"/>林间集</view>
+  <view class="panel" wx:if="{{!done}}">
+    <view class="welcome">重设密码</view>
+    <view class="intro">在电脑上运行 ResetCode.cmd，输入账号获取验证码。验证码 5 分钟内有效，仅可使用一次。</view>
+    <form bindsubmit="reset">
+      <view class="label">演示账号</view>
+      <view class="field row">
+        <input name="id" type="number" class="flex" maxlength="16" placeholder="请输入需要重置的账号" placeholder-class="placeholder"/>
+      </view>
+      <view class="label">验证码</view>
+      <view class="field row">
+        <input name="pin" class="flex" type="number" maxlength="6" placeholder="6 位数字" placeholder-class="placeholder"/>
+        <button class="how" bindtap="instructions">如何获取？</button>
+      </view>
+      <view class="label">新密码</view>
+      <view class="field row">
+        <input name="password" class="flex" password="{{!visible}}" maxlength="64" placeholder="请输入 3 至 64 位新密码" placeholder-class="placeholder"/>
+        <button class="eye" bindtap="toggle" aria-label="切换密码显示">
+          <image class="icon" src="{{visible ? '/assets/eye.png' : '/assets/hidden.png'}}"/>
+        </button>
+      </view>
+      <view class="label">确认新密码</view>
+      <view class="field row">
+        <input name="confirm" class="flex" password="{{!visible}}" maxlength="64" placeholder="请再次输入新密码" placeholder-class="placeholder"/>
+      </view>
+      <view wx:if="{{error}}" class="warn">{{error}}</view>
+      <button form-type="submit" class="primary enter" loading="{{busy}}" disabled="{{busy}}">验证并重置密码</button>
+    </form>
+    <button class="return" bindtap="back" disabled="{{busy}}">返回登录</button>
+  </view>
+  <view class="panel" wx:else>
+    <view class="welcome">密码已更新</view>
+    <view class="intro">小程序和网页端都可以使用新密码登录。</view>
+    <button class="primary enter" bindtap="back">返回登录</button>
+  </view>
+</view>

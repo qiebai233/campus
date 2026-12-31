@@ -1,0 +1,64 @@
+{
+  "folders": [
+    {
+      "name": "校园二手交易平台",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.encoding": "utf8",
+    "files.exclude": {
+      ".env": true,
+      ".build": true,
+      ".tools": true,
+      ".test-output": true,
+      "**/target": true
+    },
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "automatic"
+  },
+  "extensions": {
+    "recommendations": [
+      "vscjava.vscode-java-pack",
+      "Vue.volar"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "启动或更新完整项目",
+        "type": "process",
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "call env.cmd && node deploy.cjs 3"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "前端热更新",
+        "type": "process",
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "call Dev-Web.cmd"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "isBackground": true,
+        "problemMatcher": []
+      }
+    ]
+  }
+}

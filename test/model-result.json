@@ -1,0 +1,21 @@
+{
+  "paths": 720,
+  "checks": 1956,
+  "accepted": 6,
+  "rejected": 906,
+  "scores": [
+    0.8142,
+    0.2036,
+    0.55
+  ],
+  "race": [
+    [
+      "PAID",
+      0
+    ],
+    [
+      "CANCELLED",
+      1
+    ]
+  ]
+}

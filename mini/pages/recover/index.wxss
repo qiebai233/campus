@@ -1,0 +1,11 @@
+@import "../login/index.wxss";
+.recover { min-height:100vh; display:flex; flex-direction:column; background:#ccf6ea; }
+.recover .brand { position:static; margin:28rpx 48rpx 36rpx; font-size:40rpx; }
+.recover .panel { margin:0; padding-top:36rpx; }
+.recover .welcome { font-size:43rpx; }
+.recover .intro { margin:12rpx 0 24rpx; line-height:1.6; }
+.recover .field { height:88rpx; padding-left:8rpx; }
+.recover .field input { height:84rpx; }
+.recover .label { margin-top:20rpx; }
+button.how { font-size:26rpx; color:var(--brand); height:84rpx; width:176rpx; }
+button.return { margin:16rpx auto; height:80rpx; color:var(--brand); }

@@ -1,0 +1,34 @@
+<view wx:if="{{showForm}}" class="screen">
+  <view class="scene">
+    <image class="landscape" src="/assets/campus-ride.jpg" mode="aspectFill" />
+    <view class="brand">
+      <view class="row"><image class="leaf" src="/assets/sprout.png" />林间集</view>
+      <view class="caption">让闲置，遇见新同学</view>
+    </view>
+  </view>
+  <view class="panel">
+    <view class="welcome">欢迎回来</view>
+    <view class="intro">{{reason || '登录后，发现校友的闲置好物'}}</view>
+    <form bindsubmit="login">
+      <view class="label">账号</view>
+      <view class="field row">
+        <image class="icon" src="/assets/forest-user.png" />
+        <input name="id" type="number" class="flex" maxlength="16" placeholder="请输入数字账号" placeholder-class="placeholder" disabled="{{busy}}" />
+      </view>
+      <view class="label">密码</view>
+      <view class="field row">
+        <image class="icon" src="/assets/ui-lock.png" />
+        <input name="code" class="flex" password="{{!visible}}" placeholder="请输入密码" placeholder-class="placeholder" maxlength="128" disabled="{{busy}}" />
+        <button class="eye" aria-label="{{visible ? '隐藏密码' : '显示密码'}}" bindtap="toggle">
+          <image class="icon" src="{{visible ? '/assets/ui-eye.png' : '/assets/ui-hidden.png'}}" />
+        </button>
+      </view>
+      <view wx:if="{{error}}" class="warn">{{error}}</view>
+      <button class="primary enter" form-type="submit" disabled="{{busy}}" loading="{{busy}}">{{busy ? '登录中' : '登录'}}</button>
+    </form>
+    <view class="between links">
+      <button class="help" bindtap="help" disabled="{{busy}}">演示账号说明</button>
+      <button class="help forgot" bindtap="forgot" disabled="{{busy}}">忘记密码？</button>
+    </view>
+  </view>
+</view>

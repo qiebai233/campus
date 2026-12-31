@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "校园闲置集市",
+  "usingComponents": {
+    "t-loading": "tdesign-miniprogram/loading/loading",
+    "t-tag": "tdesign-miniprogram/tag/tag"
+  }
+}

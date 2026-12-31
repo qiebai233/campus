@@ -1,0 +1,10 @@
+{
+  "pages": ["pages/market/index", "pages/login/index", "pages/recover/index"],
+  "lazyCodeLoading": "requiredComponents",
+  "window": {
+    "navigationBarTitleText": "林间集",
+    "navigationBarBackgroundColor": "#f5f8f6",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f8f6"
+  }
+}

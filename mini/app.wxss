@@ -1,0 +1,29 @@
+page {
+  --brand:#007e55; --forest:#104b39; --mint:#e3f6ee;
+  --muted:#60716b; --line:#e2ebe6; --price:#df471e;
+  --td-brand-color:var(--brand); --td-brand-color-light:var(--mint);
+  --td-tag-primary-color:var(--brand); --td-tag-primary-light-color:var(--mint);
+  --td-loading-color:var(--brand);
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  color:#1b302a; background:#f5f8f6; font-size:28rpx; line-height:1.5; }
+view,button,input,textarea,form,image { box-sizing:border-box; }
+button {
+  display:flex; justify-content:center; align-items:center; margin:0; padding:0;
+  background:transparent; color:inherit; font-size:inherit; line-height:1.4;
+  font-weight:500; border-radius:0;
+}
+button::after { border:none; }
+button[disabled] { opacity:.55; }
+button.button-hover { opacity:.74; }
+button.primary {
+  background:var(--brand); color:white; border-radius:26rpx; height:98rpx;
+  width:100%; font-size:32rpx; font-weight:600;
+}
+button.primary.button-hover { background:var(--forest); }
+.row { display:flex; align-items:center; }
+.between { display:flex; align-items:center; justify-content:space-between; }
+.muted { color:var(--muted); font-size:25rpx; }
+.icon { width:42rpx; height:42rpx; flex-shrink:0; }
+.placeholder { color:#74817d; font-size:28rpx; }
+.flex { flex:1; min-width:0; }
+.warn { color:#b33a28; font-size:26rpx; margin:18rpx 0; }

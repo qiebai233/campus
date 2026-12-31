@@ -1,0 +1,78 @@
+name: campus-demo
+x-app: &app
+  image: campus-demo-server:local
+  pull_policy: never
+  restart: on-failure
+  environment: &service-env
+    DB_PASS: ${DB_PASS:?missing DB_PASS}
+    MQ_PASS: ${MQ_PASS:?missing MQ_PASS}
+  depends_on: [mysql, redis, mq, nacos]
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ROOT_PASS}
+      MYSQL_DATABASE: campus
+      MYSQL_USER: campus
+      MYSQL_PASSWORD: ${DB_PASS}
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - marketdb:/var/lib/mysql
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes: [cache:/data]
+  mq:
+    image: rabbitmq:3.13-management
+    environment: {RABBITMQ_DEFAULT_USER: campus, RABBITMQ_DEFAULT_PASS: "${MQ_PASS}"}
+    volumes: [broker:/var/lib/rabbitmq]
+  es:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    volumes: [indexdata:/usr/share/elasticsearch/data]
+  nacos:
+    image: nacos/nacos-server:v2.3.2
+    environment: {MODE: standalone, JVM_XMS: 256m, JVM_XMX: 256m, JVM_XMN: 128m}
+  user:
+    <<: *app
+    build: ./server
+    environment:
+      <<: *service-env
+      ROLE: user
+      LOCAL_DEMO_PASSWORDS: "true"
+      DEMO_INITIAL_1: "${DEMO_INITIAL_1:-}"
+      DEMO_INITIAL_2: "${DEMO_INITIAL_2:-}"
+      DEMO_INITIAL_3: "${DEMO_INITIAL_3:-}"
+      DEMO_INITIAL_4: "${DEMO_INITIAL_4:-}"
+      DEMO_KEY: ${DEMO_KEY:?missing DEMO_KEY}
+      ADMIN_KEY: ${ADMIN_KEY:?missing ADMIN_KEY}
+  goods:
+    <<: *app
+    environment: {<<: *service-env, ROLE: goods}
+  trade:
+    <<: *app
+    environment: {<<: *service-env, ROLE: trade}
+  search:
+    <<: *app
+    environment: {<<: *service-env, ROLE: search}
+  recommend:
+    <<: *app
+    environment: {<<: *service-env, ROLE: recommend}
+  gateway:
+    build: ./gateway
+    restart: on-failure
+    depends_on: [nacos, redis]
+    ports: ["127.0.0.1:8080:8080"]
+  web:
+    build: ./web
+    depends_on: [gateway]
+    ports: ["127.0.0.1:5173:80", "127.0.0.1:5174:80"]
+volumes:
+  marketdb:
+  cache:
+  broker:
+  indexdata:
+
